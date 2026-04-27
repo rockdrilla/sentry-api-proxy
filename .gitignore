@@ -1,0 +1,5 @@
+/.ci/.auth.json
+/.vscode/
+/dist/
+/sentry-api-proxy
+/vendor/

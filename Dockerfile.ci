@@ -1,0 +1,12 @@
+ARG TARGET_PLATFORM
+ARG BASE_IMAGE
+
+FROM --platform=${TARGET_PLATFORM} ${BASE_IMAGE}
+
+ARG PLATFORM_SUFFIX
+COPY /dist/sentry-api-proxy${PLATFORM_SUFFIX} /bin/sentry-api-proxy
+
+ENTRYPOINT [ "/bin/sentry-api-proxy" ]
+CMD [ ]
+
+USER nonroot:nonroot
