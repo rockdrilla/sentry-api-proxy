@@ -70,13 +70,13 @@ func HttpWantsJSON(req *http.Request, resp *http.Response) bool {
 }
 
 // used by HttpErrorJSON()
-type ErrorMessageJSON struct {
+type errorMessageJSON struct {
 	Error string `json:"error"`
 }
 
 // mimic net/http.Error()
 func HttpErrorJSON(w http.ResponseWriter, error string, code int) {
-	e := &ErrorMessageJSON{Error: error}
+	e := &errorMessageJSON{Error: error}
 	b, err := json.Marshal(e)
 	if err != nil {
 		// things got broken in non-predictable way?..

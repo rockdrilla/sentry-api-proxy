@@ -6,9 +6,7 @@ import (
 	_token "github.com/rockdrilla/sentry-api-proxy/internal/token"
 )
 
-var (
-	tokenProvider _token.TokenProvider
-)
+var tokenProvider _token.TokenProvider
 
 func initTokenProvider() {
 	var t _token.TokenProvider

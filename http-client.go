@@ -1,17 +1,17 @@
 package main
 
 import (
-	httpclient "github.com/rockdrilla/sentry-api-proxy/internal/httpclient"
+	_httpclient "github.com/rockdrilla/sentry-api-proxy/internal/httpclient"
 )
 
 var (
-	proxyClient  httpclient.HttpExecutor
-	bypassClient httpclient.HttpExecutor
+	proxyClient  _httpclient.HttpExecutor
+	bypassClient _httpclient.HttpExecutor
 )
 
 func initHttpClient() {
-	proxyClient = httpclient.NewProxyClient(httpAgent, tokenProvider)
+	proxyClient = _httpclient.NewProxyClient(httpAgent, tokenProvider)
 	if cfg.UseAliasTokens {
-		bypassClient = httpclient.NewBypassClient(httpAgent)
+		bypassClient = _httpclient.NewBypassClient(httpAgent)
 	}
 }

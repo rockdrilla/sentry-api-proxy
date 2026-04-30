@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-func NewRequest(base *url.URL, method string, path string, query string) (*http.Request, error) {
+func NewRequest(base *url.URL, method, path, query string) (*http.Request, error) {
 	u := base.JoinPath(path)
 	u.RawQuery = query
 

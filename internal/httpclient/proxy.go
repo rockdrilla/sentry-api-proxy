@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"runtime"
 
-	token "github.com/rockdrilla/sentry-api-proxy/internal/token"
+	_token "github.com/rockdrilla/sentry-api-proxy/internal/token"
 )
 
 var (
@@ -43,10 +43,10 @@ func blockProxyResponseHeaders(resp *http.Response) {
 type ProxyClient struct {
 	client  http.Client
 	version string
-	token   token.TokenProvider
+	token   _token.TokenProvider
 }
 
-func NewProxyClient(httpAgentVersion string, tokenProvider token.TokenProvider) HttpExecutor {
+func NewProxyClient(httpAgentVersion string, tokenProvider _token.TokenProvider) HttpExecutor {
 	rv := &ProxyClient{
 		version: httpAgentVersion,
 		token:   tokenProvider,
@@ -55,7 +55,6 @@ func NewProxyClient(httpAgentVersion string, tokenProvider token.TokenProvider) 
 }
 
 func (x *ProxyClient) Do(req *http.Request) (*http.Response, error) {
-
 	blockCommonRequestHeaders(req)
 	blockProxyRequestHeaders(req)
 
