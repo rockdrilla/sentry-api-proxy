@@ -28,9 +28,9 @@ func HttpWantsJSON(req *http.Request, resp *http.Response) bool {
 		h = req.Header.Values("Accept")
 	}
 	if len(h) != 0 {
-		// inspect only first value
-		for x := range strings.SplitSeq(h[0], ";") {
-			for v := range strings.SplitSeq(x, ",") {
+		// inspect only first header value
+		for x := range strings.SplitSeq(h[0], ",") {
+			for v := range strings.SplitSeq(x, ";") {
 				v = strings.TrimSpace(v)
 
 				// skip quality value (if any)
@@ -42,9 +42,6 @@ func HttpWantsJSON(req *http.Request, resp *http.Response) bool {
 					return true
 				}
 			}
-
-			// inspect only first value
-			break
 		}
 	}
 
