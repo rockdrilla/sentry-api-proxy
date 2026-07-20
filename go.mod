@@ -1,6 +1,6 @@
 module github.com/rockdrilla/sentry-api-proxy
 
-go 1.25.10
+go 1.26.5
 
 require (
 	github.com/jackc/pgx/v5 v5.9.2

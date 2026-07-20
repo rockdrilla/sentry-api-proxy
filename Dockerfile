@@ -1,4 +1,4 @@
-ARG GO_IMAGE=docker.io/library/golang:1.25.10-trixie
+ARG GO_IMAGE=docker.io/library/golang:1.26.5-trixie
 ARG BASE_IMAGE=gcr.io/distroless/static-debian13:nonroot
 
 ## ---

@@ -6,7 +6,7 @@ variables:
   - &image_name 'docker.io/rockdrilla/sentry-api-proxy'
   - &buildah_image 'quay.io/containers/buildah:v1.43.1'
   - &skopeo_image 'quay.io/containers/skopeo:v1.22.2'
-  - &go_image 'docker.io/library/golang:1.25.10-trixie'
+  - &go_image 'docker.io/library/golang:1.26.5-trixie'
   - &base_image 'gcr.io/distroless/static-debian13:nonroot'
   ## value list depends on base image
   ## ref: https://github.com/GoogleContainerTools/distroless#debian-13
