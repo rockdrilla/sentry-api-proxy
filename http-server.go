@@ -2,6 +2,7 @@ package main
 
 import (
 	"io"
+	"log"
 	"net/http"
 	"slices"
 	"time"
@@ -93,12 +94,20 @@ func httpHandleMethod(w http.ResponseWriter, req *http.Request) {
 
 	newReq, err := httpWarpRequest(req)
 	if err != nil {
+		log.Printf("httpWarpRequest() error: %v", err)
+
 		_httputil.GenericError(w, req, http.StatusInternalServerError)
 		return
 	}
 
 	resp, err := c.Do(newReq)
 	if err != nil {
+		if resp != nil {
+			log.Printf("HttpExecutor.Do() error (upstream code: %v): %v", resp.StatusCode, err)
+		} else {
+			log.Printf("HttpExecutor.Do() error: %v", err)
+		}
+
 		_httputil.GenericError(w, req, http.StatusServiceUnavailable)
 		return
 	}

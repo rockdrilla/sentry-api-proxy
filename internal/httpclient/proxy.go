@@ -3,6 +3,7 @@ package httpclient
 import (
 	"net/http"
 	"runtime"
+	"time"
 
 	_token "github.com/rockdrilla/sentry-api-proxy/internal/token"
 )
@@ -87,12 +88,18 @@ func (x *ProxyClient) Do(req *http.Request) (*http.Response, error) {
 			break
 		}
 
+		if resp.Body != nil {
+			resp.Body.Close()
+		}
+
 		_, err = x.token.Renew()
 		if err != nil {
 			return nil, err
 		}
 
+		// take a little breath
 		runtime.Gosched()
+		time.Sleep(time.Millisecond)
 	}
 
 	blockCommonResponseHeaders(resp)

@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5"
-	flag "github.com/spf13/pflag"
+	"github.com/spf13/pflag"
 )
 
 const (
@@ -42,13 +42,13 @@ var (
 )
 
 func init() {
-	flag.StringVar(&fListen, "listen", defaultListenEndpoint(), "listen endpoint (addr:port)")
-	flag.StringVar(&fSentryUri, "sentry-uri", defaultSentryUri(), `Sentry URI`)
-	flag.StringVar(&fSentryToken, "token", defaultTokenValue(), `Sentry API token (either real token or "system")`)
-	flag.StringVar(&fPgConn, "pgx-conn", defaultPgxConnString(), `PostgreSQL connection string (if using "system" token)`)
-	flag.StringSliceVar(&fAliasTokens, "alias-token", defaultAliasTokens(), "token(s) to be replaced with actual Sentry API token")
+	pflag.StringVar(&fListen, "listen", defaultListenEndpoint(), "listen endpoint (addr:port)")
+	pflag.StringVar(&fSentryUri, "sentry-uri", defaultSentryUri(), `Sentry URI`)
+	pflag.StringVar(&fSentryToken, "token", defaultTokenValue(), `Sentry API token (either real token or "system")`)
+	pflag.StringVar(&fPgConn, "pgx-conn", defaultPgxConnString(), `PostgreSQL connection string (if using "system" token)`)
+	pflag.StringSliceVar(&fAliasTokens, "alias-token", defaultAliasTokens(), "token(s) to be replaced with actual Sentry API token")
 
-	flag.Parse()
+	pflag.Parse()
 }
 
 func flagsToConfig() {
