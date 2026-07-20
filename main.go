@@ -6,7 +6,7 @@ import (
 
 const (
 	appName    = "sentry-api-proxy"
-	appVersion = "0.0.1"
+	appVersion = "0.0.2"
 
 	httpAgent = appName + "/" + appVersion
 )
